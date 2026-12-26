@@ -1056,6 +1056,20 @@ def generate_top_silkscreen_gerber(
     return "\n".join(L) + "\n"
 
 
+# Ucamco Gerber Layer Format 2026.05, pp. 142–147. The bundle is a
+# two-layer board with unplated edges. Mask flashes are openings.
+_FILE_ATTRIBUTES = {
+    "gm1": ("Profile,NP", "Positive"),
+    "gtl": ("Copper,L1,Top", "Positive"),
+    "gbl": ("Copper,L2,Bot", "Positive"),
+    "gts": ("Soldermask,Top", "Negative"),
+    "gbs": ("Soldermask,Bot", "Negative"),
+    "gto": ("Legend,Top", "Positive"),
+    "gtp": ("Paste,Top", "Positive"),
+    "gbp": ("Paste,Bot", "Positive"),
+}
+
+
 def export_gerber_bundle(
     modules: dict[str, Any],
     connections: list[dict[str, Any]],
@@ -1064,12 +1078,16 @@ def export_gerber_bundle(
     *,
     placements: dict[str, Any] | None = None,
     ses_text: str | None = None,
+    x2_attributes: bool = False,
 ) -> dict[str, str]:
     """Generate a complete manufacturing Gerber RS-274X + Excellon bundle.
 
     Pass ``ses_text`` from ``autoroute_circuit`` to include the router's real track
     geometry. Without it the copper layers carry pads only — an unrouted board,
     described as such.
+
+    Set x2_attributes to add file function and polarity to each Gerber.
+    Excellon and all drawing instructions remain unchanged.
 
     Returns dict mapping layer filename to content:
       {
@@ -1153,8 +1171,16 @@ def export_gerber_bundle(
             vias=geo["vias"],
         ),
     }
+    if x2_attributes:
+        for filename, artwork in layers.items():
+            if filename.endswith(".drl"):
+                continue
+            function, polarity = _FILE_ATTRIBUTES[filename.rsplit(".", 1)[1]]
+            layers[filename] = (
+                f"%TF.FileFunction,{function}*%\n%TF.FilePolarity,{polarity}*%\n" + artwork
+            )
     log.info(
-        "✅ 生成原生 Gerber RS-274X + Excellon 制造包: 7 层 (尺寸 %.0f×%.0fmm, %d 条走线, %d 个过孔)",
+        "✅ 生成原生 Gerber RS-274X + Excellon 制造包: 8 层 (尺寸 %.0f×%.0fmm, %d 条走线, %d 个过孔)",
         board_width_mm,
         board_height_mm,
         len(geo["wires"]),

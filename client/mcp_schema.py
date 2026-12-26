@@ -755,7 +755,7 @@ AVAILABLE_TOOLS = [
         "name": "export_gerber_bundle",
         "description": (
             "Generate native fabrication-ready Gerber RS-274X + Excellon bundle (Edge_Cuts .gm1, Top/Bottom "
-            "Copper .gtl/.gbl, Top/Bottom Mask .gts/.gbs, Top Silkscreen .gto, drill .drl) directly from placed "
+            "Copper .gtl/.gbl, Top/Bottom Mask .gts/.gbs, Paste .gtp/.gbp, Top Silkscreen .gto, drill .drl) directly from placed "
             "modules and netlist, eliminating GUI EDA dependency. Copper layers carry real footprint pads and the "
             "autorouter's actual track geometry."
         ),
@@ -763,6 +763,11 @@ AVAILABLE_TOOLS = [
             "type": "object",
             "required": ["modules", "netlist"],
             "properties": {
+                "x2_attributes": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Add Gerber .FileFunction and .FilePolarity (two copper layers, unplated edges).",
+                },
                 "modules": {
                     "type": "object",
                     "description": "Component modules dict (from synthesize_circuit output).",

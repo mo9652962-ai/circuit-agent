@@ -13,7 +13,7 @@
   <a href="https://github.com/mo9652962-ai/circuit-agent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mo9652962-ai/circuit-agent/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/Tests-383%20passing-success?style=flat-square" alt="Tests"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/Tests-809%20collected-success?style=flat-square" alt="Tests"></a>
   <a href="https://github.com/mo9652962-ai/circuit-agent/releases"><img src="https://img.shields.io/badge/Release-v0.4.1-blueviolet?style=flat-square" alt="Release"></a>
   <a href="https://github.com/modelcontextprotocol/registry"><img src="https://img.shields.io/badge/MCP_Registry-circuit--agent-black?style=flat-square" alt="MCP Registry"></a>
   <img src="https://img.shields.io/badge/KiCad-10.0%20Export-314CE0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad 10">
@@ -346,6 +346,16 @@ python -m client.mcp_server
 - `/audit_industrial_compliance`: 工业与量产级 DFX 审查指令（核查 IPC-2152 载流温升、IPC-2221 电气间隙、DFT 测试点覆盖率与 TVS 端口抗浪涌防护）。
 
 ---
+
+### Gerber 图层标记（可选）
+
+向 MCP 工具 `export_gerber_bundle` 传入 `"x2_attributes": true`，或在 Python 中调用
+`export_gerber_bundle(modules, connections, x2_attributes=True)`。
+即使文件被改名，支持 X2 的读入器也能从文件头识别板框、铜层、阻焊、锡膏和丝印。
+默认关闭以兼容旧 CAM。该选项按双层板、非镀边板框输出，阻焊开窗为负极性。
+只添加 `.FileFunction` 和 `.FilePolarity`，保留绘图指令和 Excellon 钻孔文件。
+它不会生成网络属性、补齐布线或验证可制造性。
+参考 [Ucamco Gerber 2026.05，第 142–147 页](https://www.ucamco.com/en/gerber/downloads)。
 
 ## 数据契约 (Contracts)
 

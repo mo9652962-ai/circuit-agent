@@ -11,7 +11,7 @@
   <a href="https://github.com/mo9652962-ai/circuit-agent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mo9652962-ai/circuit-agent/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/Tests-383%20passing-success?style=flat-square" alt="Tests"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/Tests-809%20collected-success?style=flat-square" alt="Tests"></a>
   <a href="https://github.com/mo9652962-ai/circuit-agent/releases"><img src="https://img.shields.io/badge/Release-v0.4.1-blueviolet?style=flat-square" alt="Release"></a>
   <a href="https://github.com/modelcontextprotocol/registry"><img src="https://img.shields.io/badge/MCP_Registry-circuit--agent-black?style=flat-square" alt="MCP Registry"></a>
   <img src="https://img.shields.io/badge/KiCad-10.0%20Export-314CE0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad 10">
@@ -342,6 +342,17 @@ Directly mount specifications and catalogues into model context via `circuit://`
 - `/audit_industrial_compliance`: Industrial DFX review — IPC-2152 current/temperature, IPC-2221 creepage, DFT test-point coverage and port-level TVS protection.
 
 ---
+
+### Optional Gerber layer identification
+
+Pass `"x2_attributes": true` to the MCP tool `export_gerber_bundle`, or call
+`export_gerber_bundle(modules, connections, x2_attributes=True)` in Python.
+X2 readers can identify renamed files by function and polarity. The default
+stays off for older CAM software. The metadata describes two copper layers,
+an unplated profile and negative mask openings. Only `.FileFunction` and
+`.FilePolarity` are added. Artwork and Excellon stay unchanged. This does
+not add net attributes, complete routing or validate manufacturability.
+See [Ucamco Gerber 2026.05, pp. 142–147](https://www.ucamco.com/en/gerber/downloads).
 
 ## Data Contracts & Specs
 

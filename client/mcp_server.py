@@ -750,6 +750,12 @@ def handle_tool_call(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             return {"content": [{"type": "text", "text": d356_txt}]}
 
         if name == "export_gerber_bundle":
+            x2 = arguments.get("x2_attributes", False)
+            if not isinstance(x2, bool):
+                return {
+                    "isError": True,
+                    "content": [{"type": "text", "text": "x2_attributes must be a boolean"}],
+                }
             modules = arguments.get("modules", {})
             netlist = arguments.get("netlist", {})
             if not isinstance(modules, dict) or not isinstance(netlist, dict):
@@ -786,6 +792,7 @@ def handle_tool_call(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
                 board_width_mm=bw,
                 board_height_mm=bh,
                 ses_text=ses_text,
+                x2_attributes=x2,
             )
             return {"content": [{"type": "text", "text": json.dumps(bundle, ensure_ascii=False, indent=2)}]}
 

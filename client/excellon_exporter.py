@@ -131,8 +131,9 @@ def export_excellon_drill(
     L = [
         "M48",
         f"; DRILL file {job_name}",
-        "; FORMAT={3:3}",
-        "METRIC,TZ",
+        ";FILE_FORMAT=3:3",
+        "METRIC,TZ,000.000",
+        "G90",
     ]
 
     tool_map: dict[float, str] = {}
@@ -141,7 +142,7 @@ def export_excellon_drill(
         tool_map[dia] = t_code
         L.append(f"{t_code}C{dia:.3f}")
 
-    L.extend(["%", "G90", "G05"])
+    L.extend(["%", "G05"])
 
     total_hits = 0
     for dia in sorted(drill_groups):
