@@ -87,7 +87,7 @@ from .thermal_fatigue import estimate_solder_joint_thermal_fatigue
 from .trace_fusing_current import calculate_trace_fusing_current
 from .via_current_solver import solve_via_current_array
 
-__version__ = "0.25.0"
+__version__ = "0.26.0"
 
 __all__ = [
     "IPC2221_CLEARANCES",

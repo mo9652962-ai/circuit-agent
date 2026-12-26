@@ -7,8 +7,8 @@ abstract: >-
   an industrial DFX audit engine implementing IPC-2152 and IPC-2221 rules, EDA and
   manufacturing exporters for KiCad and JLCPCB, closed-form parametric design
   solvers, and a standards-compliant stdio MCP server.
-version: "0.1.6"
-date-released: "2026-10-03"
+version: "0.26.0"
+date-released: "2026-12-26"
 license: MIT
 type: software
 repository-code: "https://github.com/mo9652962-ai/circuit-agent"

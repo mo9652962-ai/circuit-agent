@@ -7,7 +7,11 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-26
+
 ### Added
+
+- Opt in to Gerber file function and polarity attributes on eight layers with `x2_attributes=True` in Python or `x2_attributes: true` in MCP. The default remains compatible with older CAM readers.
 
 - **`gate_production_readiness` MCP tool (70th tool).** One call takes a
   natural-language requirement through synthesis, placement, autorouting, the
@@ -52,6 +56,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   linter.
 
 ### Fixed
+
+- Declare metric 3:3 Excellon precision explicitly and move G90 into the header so drill coordinates retain their scale in compatible readers.
 
 - **Copper layers carried no via annular ring.** The drill file had the holes and
   the copper had nothing around them: every via was a hole punched through a trace
